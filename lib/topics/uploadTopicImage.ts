@@ -1,0 +1,54 @@
+"use client";
+
+import { createClient } from "@/lib/supabase/client";
+
+const ALLOWED_MIME_TYPES = new Set([
+  "image/png",
+  "image/jpg",
+  "image/jpeg",
+  "image/webp",
+]);
+
+const getExtension = (file: File) => {
+  const fromMime = file.type.split("/")[1]?.toLowerCase();
+  if (fromMime === "jpeg") return "jpg";
+  if (fromMime) return fromMime;
+  const fromName = file.name.split(".").pop()?.toLowerCase();
+  return fromName || "jpg";
+};
+
+const createFileName = (extension: string) => {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+    return `topics/${crypto.randomUUID()}.${extension}`;
+  }
+  return `topics/${Date.now()}-${Math.random()
+    .toString(16)
+    .slice(2)}.${extension}`;
+};
+
+export async function uploadTopicImage(file: File) {
+  if (file.size > 2 * 1024 * 1024) {
+    throw new Error("Photo size must be less than 2MB.");
+  }
+
+  if (!ALLOWED_MIME_TYPES.has(file.type)) {
+    throw new Error("Only PNG, JPG, JPEG, or WEBP images are allowed.");
+  }
+
+  const supabase = createClient();
+  const extension = getExtension(file);
+  const fileName = createFileName(extension);
+
+  const { data, error } = await supabase.storage
+    .from("topic-images")
+    .upload(fileName, file, {
+      contentType: file.type,
+      upsert: false,
+    });
+
+  if (error || !data?.path) {
+    throw new Error(error?.message ?? "Failed to upload topic image.");
+  }
+
+  return data.path;
+}

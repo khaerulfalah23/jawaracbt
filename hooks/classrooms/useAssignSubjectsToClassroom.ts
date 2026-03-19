@@ -1,0 +1,109 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { ToastVariant } from "@/components/modals/Toast";
+import { assignSubjectsToClassroomAction } from "@/actions/classrooms";
+import { assignSubjectsToClassroomSchema } from "@/schemas/classrooms";
+import type {
+  AssignSubjectsToClassroomInput,
+  AssignSubjectsToClassroomResult,
+} from "@/types/classrooms";
+
+type ToastState = {
+  show: boolean;
+  title: string;
+  message: string;
+  variant: ToastVariant;
+};
+
+const emptyToast: ToastState = {
+  show: false,
+  title: "",
+  message: "",
+  variant: "success",
+};
+
+export function useAssignSubjectsToClassroom() {
+  const [toast, setToast] = useState<ToastState>(emptyToast);
+  const queryClient = useQueryClient();
+
+  useEffect(() => {
+    if (!toast.show) return;
+    const timer = window.setTimeout(() => {
+      setToast((prev) => ({ ...prev, show: false }));
+    }, 2200);
+
+    return () => window.clearTimeout(timer);
+  }, [toast.show]);
+
+  const closeToast = () => setToast((prev) => ({ ...prev, show: false }));
+
+  const mutation = useMutation({
+    mutationFn: async (payload: AssignSubjectsToClassroomInput) => {
+      const result = await assignSubjectsToClassroomAction(payload);
+      if (!result.success) {
+        throw new Error(result.message);
+      }
+      return result;
+    },
+    onSuccess: (result) => {
+      queryClient.invalidateQueries({
+        queryKey: ["classroom-subject-assignments", result.classroomId],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["classroom-detail", result.classroomId],
+      });
+      queryClient.invalidateQueries({ queryKey: ["classrooms"] });
+      setToast({
+        show: true,
+        title: "Subjects assigned",
+        message: result.message,
+        variant: "success",
+      });
+    },
+    onError: (error) => {
+      setToast({
+        show: true,
+        title: "Assignment failed",
+        message:
+          error instanceof Error
+            ? error.message
+            : "Failed to assign subjects.",
+        variant: "error",
+      });
+    },
+  });
+
+  const submit = async (
+    classroomId: string,
+    subjectIds: string[],
+  ): Promise<AssignSubjectsToClassroomResult | null> => {
+    const parsed = assignSubjectsToClassroomSchema.safeParse({
+      classroomId,
+      subjectIds,
+    });
+    if (!parsed.success) {
+      setToast({
+        show: true,
+        title: "Invalid input",
+        message: "Select at least one subject.",
+        variant: "error",
+      });
+      return null;
+    }
+
+    try {
+      return await mutation.mutateAsync(parsed.data);
+    } catch {
+      return null;
+    }
+  };
+
+  return {
+    isSubmitting: mutation.isPending,
+    toast,
+    submit,
+    closeToast,
+  };
+}

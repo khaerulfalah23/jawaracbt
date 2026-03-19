@@ -1,0 +1,39 @@
+{
+  "name": "cbt-nextjs",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "seed:manager": "node supabase/seeds/seed-manager.mjs",
+    "seed:data": "node supabase/seeds/seed-data.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.8.0",
+    "@tanstack/react-query": "^5.90.17",
+    "@tanstack/react-table": "^8.21.3",
+    "dotenv": "^17.2.3",
+    "lucide-react": "^0.562.0",
+    "motion": "^12.26.2",
+    "next": "16.1.1",
+    "openai": "^4.98.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@tanstack/eslint-plugin-query": "^5.91.2",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.1",
+    "eslint-plugin-unused-imports": "^4.3.0",
+    "supabase": "^2.72.7",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

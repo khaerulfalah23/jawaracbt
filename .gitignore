@@ -1,0 +1,94 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env
+.env*
+.envrc
+.envrc.local
+!.env.example
+!.env.sample
+!.env.template
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# logs
+*.log
+
+# local tooling
+.cache/
+.tmp/
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+*~
+
+# editors
+.vscode/
+.idea/
+*.iml
+
+# credentials & keys
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.csr
+*.p7b
+*.p7c
+*.ovpn
+
+# auth configs (often contain tokens)
+.npmrc
+.pnpmrc
+.yarnrc
+.yarnrc.yml
+
+# databases & dumps
+*.dump
+*.dmp
+*.bak
+
+# supabase local
+supabase/.env*
+supabase/.temp/
+supabase/.output/

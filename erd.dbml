@@ -1,0 +1,201 @@
+// Jawara CBT Online - Database Diagram
+// Supabase (Postgres) schema
+
+Table auth.users {
+  id uuid [pk]
+  email varchar(255) [unique]
+  created_at timestamptz
+  updated_at timestamptz
+
+  Note: 'Managed by Supabase Auth'
+}
+
+Table profiles {
+  id uuid [pk, ref: > auth.users.id]
+  name varchar(150)
+  email varchar(255)
+  photo_url varchar(512)
+  gender varchar(16)
+  created_at timestamptz
+  updated_at timestamptz
+
+  Note: 'Public profile data for all system users (Manager, Teacher, Student)'
+}
+
+Table class_rooms {
+  id uuid [pk, default: `gen_random_uuid()`]
+  name varchar(150)
+  photo_url varchar(512)
+  grade int
+  created_at timestamptz
+  updated_at timestamptz
+
+  Note: 'Virtual classrooms/classes in the educational institution'
+}
+
+Table topics {
+  id uuid [pk, default: `gen_random_uuid()`]
+  name varchar(150)
+  about text
+  photo_url varchar(512)
+  created_at timestamptz
+  updated_at timestamptz
+
+  Note: 'Categorizes subjects into broader academic topics/departments'
+}
+
+Table subjects {
+  id uuid [pk, default: `gen_random_uuid()`]
+  name varchar(150)
+  tagline varchar(200)
+  photo_url varchar(512)
+  content_url jsonb
+  about text
+  topic_id uuid [ref: > topics.id]
+  teacher_id uuid [ref: > profiles.id]
+  created_at timestamptz
+  updated_at timestamptz
+
+  Note: 'Academic subjects taught in the institution'
+}
+
+Table class_students {
+  id uuid [pk, default: `gen_random_uuid()`]
+  student_id uuid [ref: > profiles.id]
+  class_room_id uuid [ref: > class_rooms.id]
+  has_passed boolean
+  rapport varchar(255)
+  created_at timestamptz
+  updated_at timestamptz
+
+  Note: 'Junction table: Enrolls students in specific classrooms with performance tracking'
+}
+
+Table class_subjects {
+  id uuid [pk, default: `gen_random_uuid()`]
+  class_room_id uuid [ref: > class_rooms.id]
+  subject_id uuid [ref: > subjects.id]
+  created_at timestamptz
+  updated_at timestamptz
+
+  Note: 'Junction table: Assigns subjects to specific classrooms'
+}
+
+Table subject_exams {
+  id uuid [pk, default: `gen_random_uuid()`]
+  subject_id uuid [ref: > subjects.id]
+  name varchar(150)
+  about text
+  started_at timestamptz
+  ended_at timestamptz
+  created_at timestamptz
+  updated_at timestamptz
+
+  Note: 'Creates exams for specific subjects with scheduling'
+}
+
+Table exam_questions {
+  id uuid [pk, default: `gen_random_uuid()`]
+  subject_exam_id uuid [ref: > subject_exams.id]
+  name varchar(255)
+  timer_seconds int
+  type varchar(50)
+  points int
+  created_at timestamptz
+  updated_at timestamptz
+
+  Note: 'Individual questions within exams, supports multiple question types (multiple choice, essay)'
+}
+
+Table question_options {
+  id uuid [pk, default: `gen_random_uuid()`]
+  exam_question_id uuid [ref: > exam_questions.id]
+  is_correct boolean
+  name varchar(255)
+  created_at timestamptz
+  updated_at timestamptz
+
+  Note: 'Multiple choice options for exam questions'
+}
+
+Table question_answers {
+  id uuid [pk, default: `gen_random_uuid()`]
+  exam_question_id uuid [ref: > exam_questions.id]
+  student_id uuid [ref: > profiles.id]
+  has_passed boolean
+  points_earned int
+  created_at timestamptz
+  updated_at timestamptz
+
+  Note: 'Stores student responses and scores for individual questions'
+}
+
+Table exam_attempts {
+  id uuid [pk, default: `gen_random_uuid()`]
+  student_id uuid [ref: > profiles.id]
+  subject_exam_id uuid [ref: > subject_exams.id]
+  is_completed boolean
+  total_questions int
+  answered_questions int
+  completed_at timestamptz
+  created_at timestamptz
+  updated_at timestamptz
+
+  Note: 'Tracks exam sessions, completion status, and performance metrics for efficient querying'
+}
+
+Table roles {
+  id uuid [pk, default: `gen_random_uuid()`]
+  name varchar(100) [unique]
+  description varchar(255)
+  created_at timestamptz
+  updated_at timestamptz
+
+  Note: 'App roles (Manager, Teacher, Student)'
+}
+
+Table permissions {
+  id uuid [pk, default: `gen_random_uuid()`]
+  name varchar(150) [unique]
+  description varchar(255)
+  created_at timestamptz
+  updated_at timestamptz
+
+  Note: 'Fine-grained permissions used by the app'
+}
+
+Table user_roles {
+  user_id uuid [ref: > profiles.id]
+  role_id uuid [ref: > roles.id]
+  created_at timestamptz
+
+  Indexes {
+    (user_id, role_id) [pk]
+  }
+
+  Note: 'Assigns roles to users'
+}
+
+Table user_permissions {
+  user_id uuid [ref: > profiles.id]
+  permission_id uuid [ref: > permissions.id]
+  created_at timestamptz
+
+  Indexes {
+    (user_id, permission_id) [pk]
+  }
+
+  Note: 'Assigns permissions directly to users'
+}
+
+Table role_permissions {
+  role_id uuid [ref: > roles.id]
+  permission_id uuid [ref: > permissions.id]
+  created_at timestamptz
+
+  Indexes {
+    (role_id, permission_id) [pk]
+  }
+
+  Note: 'Assigns permissions to roles'
+}

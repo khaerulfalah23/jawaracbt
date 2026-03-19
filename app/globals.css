@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-900: #1e3a8a;
+}
+
+body{
+    font-family: var(--font-plus-jakarta-sans), sans-serif;
+    color: #0C1C3C;
+}
+
+.blue-gradient{
+    background: #EF3F09;
+}
+
+.blue-btn-shadow{
+    box-shadow: none;
+}
+
+.main-background{
+    background: linear-gradient(180deg, #8AC5FF 0%, #F1ECFE 49.04%, #FEF9F6 100%);
+}
+
+/* Typography styles */
+.text-brand-dark {
+    color: #0C1C3C;
+    font-family: var(--font-plus-jakarta-sans), sans-serif;
+}
+
+.text-brand-light {
+    color: #6B7280;
+    font-family: var(--font-plus-jakarta-sans), sans-serif;
+}
+
+.text-brand-white {
+    color: #FFF;
+    font-family: var(--font-plus-jakarta-sans), sans-serif;
+}
+
+.text-brand-white-90 {
+    color: rgba(255, 255, 255, 0.9);
+    font-family: var(--font-plus-jakarta-sans), sans-serif;
+}
+
+.text-brand-white-80 {
+    color: rgba(255, 255, 255, 0.8);
+    font-family: var(--font-plus-jakarta-sans), sans-serif;
+}
+
+.text-brand-white-70 {
+    color: rgba(255, 255, 255, 0.7);
+    font-family: var(--font-plus-jakarta-sans), sans-serif;
+}
+
+.text-success {
+    color: #059669;
+    font-family: var(--font-plus-jakarta-sans), sans-serif;
+}
+
+.text-danger {
+    color: #DC2626;
+    font-family: var(--font-plus-jakarta-sans), sans-serif;
+}
+
+/* Button and link styles */
+.nav-link {
+    display: flex;
+    padding: 14px 20px;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    align-self: stretch;
+    background: transparent;
+}
+
+.nav-link-active {
+    display: flex;
+    padding: 14px 20px;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    align-self: stretch;
+    background: #276874;
+}
+
+.btn-primary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-secondary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-details {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Card styles */
+.main-card {
+    background: linear-gradient(266deg, #040724 5.45%, #0C1448 52%, #040724 100.36%);
+    box-shadow: -2px 2px 1px 0 #1A2570 inset, 2px 2px 1px 0 rgba(26, 37, 112, 0.55) inset;
+}
+
+/* Section headers */
+.section-title {
+    color: #0C1C3C;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+    padding-left: 12px;
+}
+
+/* Badge styles */
+.badge-expert {
+    background-color: #D8B0FF;
+    color: #3A0962;
+}
+
+.badge-intermediate {
+    background-color: #D8B0FF;
+    color: #3A0962;
+}
+
+.badge-beginner {
+    background-color: #D8B0FF;
+    color: #3A0962;
+}
+
+.badge-active {
+    background-color: #EBF8FF;
+    color: #1E40AF;
+}
+
+.badge-growing {
+    background-color: #EBF8FF;
+    color: #1E40AF;
+}
+
+.badge-creative {
+    background-color: #EBF8FF;
+    color: #1E40AF;
+}
+
+.badge-high-performing {
+    background-color: #EBF8FF;
+    color: #1E40AF;
+}
+
+.badge-247 {
+    background-color: #EBF8FF;
+    color: #1E40AF;
+}
